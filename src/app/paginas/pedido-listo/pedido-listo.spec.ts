@@ -48,6 +48,18 @@ describe('PedidoListo', () => {
     expect(element.querySelector('img')?.getAttribute('src')).toBe(respuestaQr.qr);
   });
 
+  it('genera el enlace de WhatsApp con el detalle y total del pedido', () => {
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    const enlace = element.querySelector<HTMLAnchorElement>('.btn-wa');
+
+    expect(enlace?.textContent).toContain('Terminar pago en WhatsApp');
+    expect(enlace?.href).toContain('https://wa.me/593994635501?text=');
+    expect(new URL(enlace!.href).searchParams.get('text')).toBe(
+      'Hola Grupo M.A., quiero pagar mi pedido #1\n\nProductos:\n- Producto x2: $40.00\n\nTotal a pagar: $40.00',
+    );
+  });
+
   it('muestra y permite reintentar un error del QR sin ocultar el pedido', () => {
     pedidos.qr.mockReturnValueOnce(throwError(() => new Error('QR no disponible')));
     fixture.detectChanges();

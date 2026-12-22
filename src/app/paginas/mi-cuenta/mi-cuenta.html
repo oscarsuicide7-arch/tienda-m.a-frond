@@ -13,7 +13,7 @@
     </header>
 
     <div class="resumen">
-      <div class="tarjeta"><span>Pedidos</span><b>{{ misPedidos().length }}</b></div>
+      <div class="tarjeta"><span>Pedidos realizados</span><b>{{ misPedidos().length }}</b></div>
       <div class="tarjeta"><span>Total gastado</span><b>{{ gastado() | currency: 'USD' }}</b></div>
     </div>
 
@@ -25,10 +25,10 @@
           <span>{{ pd.fecha | date: 'dd/MM/yyyy' }}</span>
           <span class="estado {{ pd.estado }}">{{ pd.estado }}</span>
           <b>{{ pd.total | currency: 'USD' }}</b>
-          <span class="ver">Ver comprobante →</span>
+          <span class="ver">Ver QR →</span>
         </a>
       } @empty {
-        <p class="vacio">Todavía no tienes pedidos. <a routerLink="/catalogo">Ir al catálogo</a></p>
+        <p class="vacio">Todavía no tienes pedidos. <a routerLink="/catalogo">Explorar productos</a></p>
       }
     </div>
   } @else if (error()) {

@@ -6,15 +6,26 @@
     <div>
       @if (p.imagen) {
       <img class="foto" [src]="p.imagen" [alt]="p.nombre" />
+      } @else {
+      <div class="foto sin-foto" aria-hidden="true">
+        <span class="sin-foto-emoji">🌸</span>
+        <span class="sin-foto-text">Grupo M.A.</span>
+      </div>
       }
 
+      <span class="categoria">{{ p.categoria }}</span>
       <h1>{{ p.nombre }}</h1>
       <p class="precio">{{ p.precio | currency: 'USD' }}</p>
-      <p>{{ p.descripcion }}</p>
-      <p>Disponibles: {{ p.stock }}</p>
-      <button type="button" [disabled]="p.stock === 0" (click)="tienda.agregar(p)">
-        Agregar al carrito
-      </button>
+      <p class="descripcion">{{ p.descripcion }}</p>
+      <p class="stock">
+        @if (p.stock === 0) { Agotado } @else { Disponibles: {{ p.stock }} }
+      </p>
+      <div class="acciones">
+        <button type="button" [disabled]="p.stock === 0" (click)="tienda.agregar(p)">
+          Agregar al carrito
+        </button>
+        <a routerLink="/carrito" class="btn-carrito">Ver mi carrito →</a>
+      </div>
     </div>
   </div>
   } @else if (tienda.cargando()) {
@@ -23,5 +34,7 @@
   <p class="error">{{ tienda.error() }}</p>
   } @else {
   <h1>Producto no encontrado</h1>
+  <p>Este producto ya no está disponible en nuestro catálogo.</p>
+  <a routerLink="/catalogo">Volver al catálogo</a>
   }
 </section>

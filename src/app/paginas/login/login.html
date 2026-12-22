@@ -3,19 +3,14 @@
   <div class="login-decoration decoration-two"></div>
 
   <a class="login-brand" routerLink="/" aria-label="Volver al inicio">
-    <span class="brand-mark">M</span><span>Mi Tienda</span>
+    <span class="brand-mark">🌸</span><span>Grupo M.A.</span>
   </a>
 
   <section class="login-card">
-    <div class="login-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-        <path d="m10 17 5-5-5-5M15 12H3" />
-      </svg>
-    </div>
-    <p class="eyebrow">TU TIENDA, A UN PASO</p>
-    <h1>Qué bueno verte</h1>
-    <p class="login-subtitle">Ingresa a tu cuenta para continuar.</p>
+    <div class="login-icon" aria-hidden="true">🌸</div>
+    <p class="eyebrow">HOGAR · BELLEZA · CUIDADO PERSONAL</p>
+    <h1>Inicia sesión</h1>
+    <p class="login-subtitle">Accede a tu cuenta para continuar con tus compras.</p>
 
     <form (ngSubmit)="ingresar()" #loginForm="ngForm">
       <label for="email">Correo electrónico</label>
@@ -28,8 +23,15 @@
 
       <button type="submit" [disabled]="loginForm.invalid">Ingresar a mi cuenta <span aria-hidden="true">→</span></button>
     </form>
+
+    <div class="demo-box">
+      <strong>🧪 Cuenta demo para probar:</strong>
+      <span>Admin: admin@mesa.com / admin123</span>
+      <span>Cliente: cliente@mesa.com / cliente123</span>
+    </div>
+
     <a class="back-link" routerLink="/">Volver a la tienda</a>
   </section>
 
-  <p class="login-footer">Una experiencia de compra sencilla y segura.</p>
+  <p class="login-footer">Productos importados para ti y tu hogar.</p>
 </main>

@@ -17,7 +17,7 @@ export function aProducto(p: ProductoApi): Producto {
     stock: p.stock,
     categoria: p.categoria,
     descripcion: `Categoría: ${p.categoria}`,
-    imagen: p.imagen_url,  // la API todavía no tiene descripción
+    imagen: p.imagen,
   };
 }
 

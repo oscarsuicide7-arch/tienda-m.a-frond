@@ -2,6 +2,23 @@
   <app-encabezado />
 }
 <main>
-<router-outlet />
+  <router-outlet />
 </main>
+@if (mostrarEncabezado()) {
+  <footer class="site-footer">
+    <a class="footer-brand" href="/" aria-label="Grupo M.A., volver al inicio">
+      <span aria-hidden="true">🌸</span>
+      <strong>Grupo M.A.</strong>
+    </a>
+    <p>Marcas que te encantan, en un solo lugar.</p>
+    <div class="footer-details">
+      <a href="https://wa.me/593994635501" target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp al 0994635501">
+        <span class="whatsapp-icon" aria-hidden="true">wa</span>
+        <span>Contáctanos: WhatsApp 0994635501</span>
+      </a>
+      <span class="footer-location"><span aria-hidden="true">📍</span>Ubicación: Ecuador - Quito</span>
+    </div>
+    <span class="footer-note">© Grupo M.A.</span>
+  </footer>
+}
 

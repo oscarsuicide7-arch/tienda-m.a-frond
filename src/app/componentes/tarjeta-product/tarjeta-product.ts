@@ -1,4 +1,4 @@
-import { Component, input, output,signal } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Producto } from '../../modelos/producto';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -12,6 +12,4 @@ import { RouterLink } from '@angular/router';
 export class TarjetaProduct {
   producto = input.required<Producto>();
   agregar = output<Producto>();
-  readonly fallo = signal(false);   // true si el enlace no carga
-
 }

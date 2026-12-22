@@ -1,27 +1,28 @@
 <section class="carrito">
   <div class="encabezado">
     <div>
-      <a routerLink="/catalogo" class="volver">← Seguir comprando</a>
+      <a routerLink="/catalogo" class="volver">← Seguir pidiendo</a>
       <h1>Tu carrito</h1>
       @if (tienda.items().length > 0) {
-        <p>Revisa tus productos antes de confirmar el pedido.</p>
+        <p>Revisa tu compra antes de confirmarla. Podrás consultar tu pedido y su código QR.</p>
       }
     </div>
   </div>
 
   @if (tienda.items().length === 0) {
     <div class="vacio">
+      <span class="vacio-emoji">🛍️</span>
       <h2>Tu carrito está vacío</h2>
-      <p>Explora el catálogo y encuentra algo que te guste.</p>
-      <a routerLink="/catalogo" class="btn">Ir al catálogo</a>
+      <p>Explora nuestros productos importados para ti y tu hogar.</p>
+      <a routerLink="/catalogo" class="btn">Ver productos</a>
     </div>
   } @else {
     <div class="contenido">
-      <ul class="lista" aria-label="Productos en tu carrito">
+      <ul class="lista" aria-label="Productos en tu pedido">
         @for (i of tienda.items(); track i.producto.id) {
           <li class="producto">
             <a class="imagen" [routerLink]="['/producto', i.producto.id]" [attr.aria-label]="'Ver detalles de ' + i.producto.nombre">
-              <span class="sin-imagen" aria-hidden="true">Sin imagen</span>
+              <span class="sin-imagen" aria-hidden="true">📦</span>
               @if (i.producto.imagen; as imagen) {
                 @if (!imagenesFallidas().has(imagen)) {
                   <img [src]="imagen" [alt]="i.producto.nombre" loading="lazy" (error)="marcarImagenFallida(imagen)" />
@@ -37,7 +38,7 @@
                   <p class="precio-unitario">{{ i.producto.precio | currency: 'USD' }} por unidad</p>
                 </div>
                 <button type="button" class="quitar" (click)="tienda.quitar(i.producto.id)"
-                        [attr.aria-label]="'Quitar ' + i.producto.nombre + ' del carrito'">Quitar</button>
+                        [attr.aria-label]="'Quitar ' + i.producto.nombre + ' del pedido'">Quitar</button>
               </div>
 
               <div class="producto-inferior">
@@ -69,6 +70,7 @@
           <span>Total</span>
           <strong>{{ tienda.total() | currency: 'USD' }}</strong>
         </div>
+        <p class="nota-qr">📱 Al confirmar, podrás consultar el QR para identificar tu pedido al recogerlo.</p>
 
         @if (error()) {
           <p class="error" role="alert">{{ error() }}</p>
@@ -76,7 +78,7 @@
 
         @if (auth.token()) {
           <button type="button" class="btn" (click)="confirmar()" [disabled]="enviando()">
-            {{ enviando() ? 'Enviando…' : 'Confirmar pedido' }}
+            {{ enviando() ? 'Enviando…' : 'Confirmar mi pedido' }}
           </button>
           @if (!enviando()) {
             <a routerLink="/pagos" class="simular-pago">Probar pago simulado</a>

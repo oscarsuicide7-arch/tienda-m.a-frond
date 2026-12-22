@@ -15,16 +15,16 @@ import { Entregar } from './paginas/entregar/entregar';
 import { SessionGuard } from './guards/session-guard';
 
 export const routes: Routes = [
-{ path: '', component: Inicio, title: 'Mi tienda' },
-  { path: 'catalogo', component: Catalogo, title: 'Catálogo · Mi tienda' },
-  { path: 'producto/:id', component: DetalleProducto, title: 'Producto · Mi tienda' },
-  { path: 'carrito', component: Carrito, title: 'Carrito · Mi tienda' },
-  { path: 'login', component: Login, title: 'Login · Mi tienda', data: { encabezado: false, piePagina: false } },
-  {path: 'micuenta',component:MiCuenta, title: 'Mi cuenta · Mi tienda',    canActivate: [SessionGuard] },
-  {path: 'pagos',component:Pagos, title: 'Pago simulado · Mi tienda',canActivate: [SessionGuard]},
-  {path: 'pedido/:id',component:PedidoListo, title: 'Pedido · Mi tienda', canActivate: [SessionGuard]},
-  {path: 'adminpedidos',component:AdminPedidos, title: 'Administrar pedidos · Mi tienda',canActivate: [authGuard]},
-  {path: 'adminproductos',component:AdminProductos, title: 'Administrar productos · Mi tienda',canActivate: [authGuard]},
+{ path: '', component: Inicio, title: 'Grupo M.A.' },
+  { path: 'catalogo', component: Catalogo, title: 'Catálogo · Grupo M.A.' },
+  { path: 'producto/:id', component: DetalleProducto, title: 'Producto · Grupo M.A.' },
+  { path: 'carrito', component: Carrito, title: 'Carrito · Grupo M.A.' },
+  { path: 'login', component: Login, title: 'Ingresar · Grupo M.A.', data: { encabezado: false, piePagina: false } },
+  {path: 'micuenta',component:MiCuenta, title: 'Mi cuenta · Grupo M.A.',    canActivate: [SessionGuard] },
+  {path: 'pagos',component:Pagos, title: 'Pago simulado · Grupo M.A.',canActivate: [SessionGuard]},
+  {path: 'pedido/:id',component:PedidoListo, title: 'Pedido · Grupo M.A.', canActivate: [SessionGuard]},
+  {path: 'adminpedidos',component:AdminPedidos, title: 'Administrar pedidos · Grupo M.A.',canActivate: [authGuard]},
+  {path: 'adminproductos',component:AdminProductos, title: 'Administrar productos · Grupo M.A.',canActivate: [authGuard]},
   { path: 'entregar', component: Entregar, canActivate: [authGuard] },
   { path: '**', component: NoEncontrado, title: 'No encontrado' },
 

@@ -3,7 +3,7 @@
     <div>
       <span class="eyebrow">PANEL DE CONTROL</span>
       <h1>Administrar productos</h1>
-      <p>Organiza el inventario de tu tienda en un solo lugar.</p>
+      <p>Administra productos importados para el hogar, belleza y cuidado personal.</p>
     </div>
     <div class="inventory-count"><strong>{{ tienda.productos().length }}</strong><span>productos activos</span></div>
   </header>
@@ -24,7 +24,7 @@
 
       <form #f="ngForm" (ngSubmit)="guardar(f)" class="form-admin">
         <label>Nombre del producto
-          <input name="nombre" [(ngModel)]="nombre" required minlength="3" placeholder="Ej. Audífonos inalámbricos" />
+          <input name="nombre" [(ngModel)]="nombre" required minlength="3" placeholder="Ej. Shampoo hidratante" />
         </label>
         <label>Precio <span class="field-hint">(USD)</span>
           <input name="precio" type="number" [(ngModel)]="precio" required min="0.01" step="0.01" placeholder="0.00" />
@@ -38,11 +38,11 @@
             @for (c of categorias(); track c.id) { <option [ngValue]="c.id">{{ c.nombre }}</option> }
           </select>
         </label>
-        <label>Imagen <span class="field-hint">(URL, opcional)</span>
+        <label>Link de imagen (imagen_url) <span class="field-hint">(opcional)</span>
           <input name="imagenUrl" type="url" [(ngModel)]="imagenUrl" pattern="https?://.+" placeholder="https://..." />
         </label>
-        @if (imagenUrl.trim()) {
-        <img class="preview" [src]="imagenUrl" alt="Vista previa de la imagen" />
+        @if ((imagenUrl || '').trim()) {
+          <img class="preview" [src]="(imagenUrl || '').trim()" alt="Vista previa de la imagen del producto" />
         }
         <div class="form-actions">
           <button class="primary-button" type="submit" [disabled]="f.invalid || guardando()">
@@ -60,6 +60,12 @@
         </div>
         <button class="refresh-button" type="button" (click)="tienda.cargarProductos()">Actualizar lista</button>
       </div>
+      <nav class="product-filters" aria-label="Filtrar productos">
+        <button type="button" [class.activo]="filtroProductos() === 'todos'" (click)="filtroProductos.set('todos')">Todos</button>
+        <button type="button" [class.activo]="filtroProductos() === 'mas-vendidos'" (click)="filtroProductos.set('mas-vendidos')">Más vendidos</button>
+        <button type="button" [class.activo]="filtroProductos() === 'sin-imagen'" (click)="filtroProductos.set('sin-imagen')">Sin imagen</button>
+        <button type="button" [class.activo]="filtroProductos() === 'sin-stock'" (click)="filtroProductos.set('sin-stock')">Sin stock</button>
+      </nav>
       @if (tienda.cargando()) {
       <div class="empty-state">Cargando productos…</div>
       } @else if (tienda.productos().length === 0) {
@@ -74,18 +80,27 @@
               <th>Precio</th>
               <th>Stock</th>
               <th>Categoría</th>
-              <th>Imagen</th>
               <th class="actions-column">Acciones</th>
             </tr>
           </thead>
           <tbody>
-            @for (p of tienda.productos(); track p.id) {
+            @for (p of productosFiltrados(); track p.id) {
             <tr [class.editando]="p.id === editandoId()">
-              <td><span class="product-name">{{ p.nombre }}</span><span class="product-id">ID #{{ p.id }}</span></td>
+              <td class="product-cell">
+                @if (mostrarImagen(p)) {
+                  <img class="product-thumbnail" [src]="p.imagen" [alt]="'Imagen de ' + p.nombre"
+                    (error)="marcarImagenFallida(p.imagen)" />
+                } @else {
+                  <span class="product-thumbnail placeholder" role="img" aria-label="Sin imagen del producto">🌸</span>
+                }
+                <span class="product-details">
+                  <span class="product-name">{{ p.nombre }}</span>
+                  <span class="product-id">ID #{{ p.id }}</span>
+                </span>
+              </td>
               <td class="price-cell">{{ p.precio | currency:'USD' }}</td>
               <td><span class="stock-pill" [class.low-stock]="p.stock < 5">{{ p.stock }} unidades</span></td>
               <td>{{ p.categoria }}</td>
-              <td>{{ p.imagen }}</td>
               <td class="row-actions">
                 <button class="edit-button" type="button" (click)="editar(p)">Editar</button>
                 <button class="delete-button" type="button" (click)="desactivar(p)">Desactivar</button>

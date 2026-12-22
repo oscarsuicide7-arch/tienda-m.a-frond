@@ -1,10 +1,22 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
+import { finalize } from 'rxjs';
 import { Admin } from '../../servicios/admin';
 import { Tienda } from '../../servicios/tienda';
 import { Categoria, Producto } from '../../modelos/producto';
+
+const PRIORIDAD_VENTAS = [
+  ['sedal'],
+  ['nutribela'],
+  ['savital'],
+  ['head & shoulders', 'head and shoulders', 'head shoulders'],
+  ['cremas para peinar', 'crema para peinar'],
+  ['pulp'],
+  ['ducales'],
+  ['trident'],
+];
 
 @Component({
   imports: [FormsModule, CurrencyPipe],
@@ -21,21 +33,58 @@ export class AdminProductos {
   precio: number | null = null;
   stock: number | null = null;
   categoriaId: number | null = null;
-  imagenUrl = '';                          // el campo nuevo
+  imagenUrl: string | null = '';
 
 
   readonly categorias = signal<Categoria[]>([]);
+  readonly imagenesFallidas = signal<ReadonlySet<string>>(new Set());
   readonly guardando = signal(false);
   // Lo que se muestra en la página
   readonly editandoId = signal<number | null>(null);
   readonly exito = signal('');
   readonly error = signal('');
+  readonly filtroProductos = signal<'todos' | 'mas-vendidos' | 'sin-imagen' | 'sin-stock'>('todos');
+  readonly productosFiltrados = computed(() => {
+    const filtro = this.filtroProductos();
+    const productos = this.tienda.productos();
+
+    if (filtro === 'sin-imagen') return productos.filter(p => !(p.imagen || '').trim());
+    if (filtro === 'sin-stock') return productos.filter(p => p.stock <= 0);
+    if (filtro === 'mas-vendidos') {
+      return productos
+        .map((producto, index) => ({ producto, index }))
+        .sort((a, b) =>
+          this.prioridadVenta(a.producto) - this.prioridadVenta(b.producto) || a.index - b.index)
+        .map(item => item.producto);
+    }
+    return productos;
+  });
 
   constructor() {
     this.admin.categorias().subscribe({
       next: lista => this.categorias.set(lista),
       error: () => this.error.set('No se pudieron cargar las categorías'),
     });
+  }
+
+  private prioridadVenta(producto: Producto): number {
+    const texto = `${producto.nombre} ${producto.categoria}`
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    const prioridad = PRIORIDAD_VENTAS.findIndex(marcas =>
+      marcas.some(marca => texto.includes(marca)));
+    return prioridad < 0 ? PRIORIDAD_VENTAS.length : prioridad;
+  }
+
+  mostrarImagen(producto: Producto): boolean {
+    const imagen = (producto.imagen || '').trim();
+    return !!imagen && !this.imagenesFallidas().has(imagen);
+  }
+
+  marcarImagenFallida(imagen: string | null): void {
+    const url = (imagen || '').trim();
+    if (url) this.imagenesFallidas.update(urls => new Set(urls).add(url));
   }
 
   guardar(form: NgForm) {
@@ -47,7 +96,7 @@ export class AdminProductos {
       precio: Number(this.precio),
       stock: Number(this.stock),
       categoria_id: Number(this.categoriaId),
-      imagen_url: this.imagenUrl.trim() || null,
+      imagen_url: (this.imagenUrl || '').trim() || null,
 
     };
     const id = this.editandoId();
@@ -56,17 +105,15 @@ export class AdminProductos {
       ? this.admin.actualizarProducto(id, datos)
       : this.admin.crearProducto(datos);
 
-    peticion.subscribe({
+    peticion.pipe(finalize(() => this.guardando.set(false))).subscribe({
       next: () => {
         this.exito.set(id ? `Se actualizó "${datos.nombre}"` : `Se creó "${datos.nombre}"`);
         this.editandoId.set(null);
         form.resetForm();
         this.tienda.cargarProductos();   // el catálogo muestra el cambio
-        this.guardando.set(false);
       },
       error: (e: HttpErrorResponse) => {   // 400, 401, 403, 404...
         this.error.set(e.error?.error ?? 'No hay conexión con la API');
-        this.guardando.set(false);
       },
     });
   }

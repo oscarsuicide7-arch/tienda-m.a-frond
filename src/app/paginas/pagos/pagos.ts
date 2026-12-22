@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Tienda } from '../../servicios/tienda';
 
-type MetodoPago = 'Tarjeta' | 'Transferencia';
+type MetodoPago = 'Tarjeta' | 'Transferencia' | 'Efectivo';
 
 @Component({
   imports: [CurrencyPipe, RouterLink],
@@ -13,7 +13,7 @@ type MetodoPago = 'Tarjeta' | 'Transferencia';
 })
 export class Pagos {
   protected readonly tienda = inject(Tienda);
-  protected readonly metodo = signal<MetodoPago>('Tarjeta');
+  protected readonly metodo = signal<MetodoPago>('Efectivo');
   protected readonly resultado = signal<{ metodo: MetodoPago; total: number } | null>(null);
   protected readonly error = signal('');
 
@@ -23,7 +23,7 @@ export class Pagos {
 
   simularPago() {
     if (this.tienda.items().length === 0) {
-      this.error.set('Agrega productos al carrito antes de simular un pago.');
+      this.error.set('Agrega productos al pedido antes de simular un pago.');
       return;
     }
 

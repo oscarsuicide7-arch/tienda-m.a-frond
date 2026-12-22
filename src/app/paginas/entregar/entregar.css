@@ -1,13 +1,13 @@
 :host {
   display: block;
-  --ink: #1a1a1a;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --accent: #2563eb;
+  --ink: #111111;
+  --muted: #777181;
+  --line: #F0EDF5;
+  --accent: #5B21B6;
   padding: 36px 24px 64px;
-  background: #f9fafb;
+  background: transparent;
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .entregar-page {
@@ -28,7 +28,9 @@
 
 h1 {
   margin: 8px 0;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(28px, 5vw, 38px);
+  font-weight: 500;
   letter-spacing: -.04em;
 }
 
@@ -43,9 +45,9 @@ h1 {
   margin-bottom: 20px;
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 22px;
   background: #fff;
-  box-shadow: 0 12px 35px #152b1b0a;
+  box-shadow: 0 10px 32px #25134609;
 }
 
 .buscar-card h2,
@@ -57,7 +59,7 @@ h1 {
 .buscar-form label {
   display: block;
   margin-bottom: 8px;
-  color: #374151;
+  color: #312744;
   font-size: 13px;
   font-weight: 700;
 }
@@ -72,13 +74,13 @@ h1 {
   min-width: 0;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 9px;
+  border: 1px solid #E9E3F8;
+  border-radius: 13px;
   font: inherit;
 }
 
 .buscar-controls input:focus-visible {
-  outline: 3px solid #3b82f640;
+  outline: 3px solid #EDE9FE;
   border-color: var(--accent);
 }
 
@@ -87,8 +89,8 @@ h1 {
   min-height: 44px;
   padding: 0 16px;
   border: 0;
-  border-radius: 9px;
-  background: var(--accent);
+  border-radius: 999px;
+  background: #111111;
   color: #fff;
   font: inherit;
   font-size: 13px;
@@ -98,7 +100,7 @@ h1 {
 
 .buscar-controls button:hover,
 .entregar-button:hover {
-  background: #1d4ed8;
+  background: #5B21B6;
 }
 
 .buscar-form small {
@@ -141,15 +143,15 @@ h1 {
 .estado {
   padding: 7px 11px;
   border-radius: 999px;
-  background: #f3f4f6;
-  color: #4b5563;
+  background: #EDE9FE;
+  color: #5B21B6;
   font-size: 12px;
   font-weight: 700;
   text-transform: capitalize;
 }
 
 .estado-pendiente { background: #fff5e5; color: #a36513; }
-.estado-pagado { background: #eff6ff; color: #2563eb; }
+.estado-pagado { background: #EDE9FE; color: #5B21B6; }
 .estado-enviado { background: #f3e8ff; color: #7e22ce; }
 .estado-entregado { background: #eff9f2; color: #216b43; }
 .estado-cancelado { background: #fff0ef; color: #b3433a; }
@@ -161,7 +163,7 @@ h1 {
   margin: 0 0 28px;
   padding: 18px;
   border-radius: 12px;
-  background: #f9fafb;
+  background: #F7F4FF;
 }
 
 .pedido-resumen dt {
@@ -218,7 +220,7 @@ h1 {
 }
 
 .confirmar-entrega {
-  background: #f0fdf4;
+  background: #EDE9FE;
 }
 
 .confirmar-entrega p {
@@ -226,13 +228,8 @@ h1 {
   font-size: 13px;
 }
 
-.entregar-button {
-  background: #16803c;
-}
-
-.entregar-button:hover {
-  background: #11632f;
-}
+.entregar-button { background: #111111; }
+.entregar-button:hover { background: #5B21B6; }
 
 .entrega-completada {
   background: #eff9f2;

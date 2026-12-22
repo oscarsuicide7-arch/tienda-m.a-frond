@@ -1,20 +1,104 @@
 <section class="pagina">
-  <h1>Catálogo de productos</h1>
+  <div class="cabecera">
+    <span class="eyebrow">GRUPO M.A.</span>
+    <h1>Catálogo de productos</h1>
+    <p>Shampoo, cremas para peinar, cuidado personal y artículos para el hogar.</p>
+  </div>
+
+  <div class="catalog-controls">
+    <div class="filtros">
+      <label class="search-control">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar shampoo, crema..."
+          [value]="busqueda()"
+          (input)="busqueda.set($any($event.target).value)"
+          aria-label="Buscar producto"
+        />
+      </label>
+      <select
+        [value]="categoria()"
+        (change)="categoria.set($any($event.target).value)"
+        aria-label="Filtrar por categoría"
+      >
+        @for (c of categorias(); track c) {
+          <option [value]="c">{{ c === 'todas' ? 'Todas las categorías' : c }}</option>
+        }
+      </select>
+    </div>
+    <div class="sorting">
+      <label>
+        <span>Ordenar por precio</span>
+        <select
+          [value]="orden() === 'precio-asc' || orden() === 'precio-desc' ? orden() : ''"
+          (change)="orden.set($any($event.target).value || 'mas-vendidos')"
+          aria-label="Ordenar por precio"
+        >
+          <option value="">Precio</option>
+          <option value="precio-asc">Menor a mayor</option>
+          <option value="precio-desc">Mayor a menor</option>
+        </select>
+      </label>
+      <label>
+        <span>Ordenar por</span>
+        <select
+          [value]="orden() === 'mas-vendidos' ? orden() : ''"
+          (change)="orden.set($any($event.target).value || 'mas-vendidos')"
+          aria-label="Ordenar catálogo"
+        >
+          <option value="">Precio</option>
+          <option value="mas-vendidos">Los más vendidos</option>
+        </select>
+      </label>
+    </div>
+  </div>
 
   @if (tienda.cargando()) {
-    <p>Cargando productos...</p>
+    <p class="mensaje">Cargando productos...</p>
   } @else if (tienda.error()) {
     <p class="error">{{ tienda.error() }}</p>
-    <button type="button" (click)="tienda.cargarProductos()">Reintentar</button>
+    <button type="button" class="btn-reintentar" (click)="tienda.cargarProductos()">Reintentar</button>
   } @else {
     <div class="grilla">
-      @for (p of tienda.productos(); track p.id) {
-        <app-tarjeta-product [producto]="p" (agregar)="tienda.agregar($event)" />
+      @for (p of filtrados(); track p.id) {
+      <app-tarjeta-product [producto]="p" (agregar)="abrirModal($event)" />
       } @empty {
-        <p>Todavía no hay productos. Créalos en la API con POST /productos.</p>
+        <p class="mensaje">No encontramos nada con ese filtro. Prueba con otra búsqueda.</p>
       }
     </div>
   }
 </section>
 
-<button routerLink="/">Ir al inicio</button>
+@if (productoModal(); as producto) {
+  <div class="modal-backdrop" (click)="cerrarModal()">
+    <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" aria-label="Cerrar" (click)="cerrarModal()">×</button>
+      <div class="modal-image">
+        @if (producto.imagen) {
+          <img [src]="producto.imagen" [alt]="producto.nombre" />
+        } @else {
+          <span aria-hidden="true">🌸</span>
+        }
+      </div>
+      <div class="modal-details">
+        <span class="eyebrow">AGREGAR AL PEDIDO</span>
+        <h2 id="modal-title">{{ producto.nombre }}</h2>
+        <p class="modal-price">{{ producto.precio | currency: 'USD' }}</p>
+        <div class="modal-quantity">
+          <span>Cantidad</span>
+          <div class="quantity-control">
+            <button type="button" aria-label="Disminuir cantidad" [disabled]="cantidadModal() <= 1" (click)="cambiarCantidadModal(-1)">−</button>
+            <strong>{{ cantidadModal() }}</strong>
+            <button type="button" aria-label="Aumentar cantidad" [disabled]="cantidadModal() >= cantidadDisponibleModal()" (click)="cambiarCantidadModal(1)">+</button>
+          </div>
+        </div>
+        <div class="modal-subtotal"><span>Subtotal</span><strong>{{ subtotalModal() | currency: 'USD' }}</strong></div>
+        @if (cantidadDisponibleModal() === 0) {
+          <p class="stock-warning">Ya agregaste todas las unidades disponibles de este producto.</p>
+        }
+        <button type="button" class="modal-add" [disabled]="cantidadDisponibleModal() === 0" (click)="confirmarAgregar()">Agregar al carrito</button>
+      </div>
+    </section>
+  </div>
+}

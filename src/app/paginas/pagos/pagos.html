@@ -1,17 +1,17 @@
 <main class="pagina">
-  <a routerLink="/carrito" class="volver">← Volver al carrito</a>
+  <a routerLink="/carrito" class="volver">← Volver a mi pedido</a>
 
   <header class="encabezado">
-    <span class="etiqueta">PAGO SIMULADO</span>
+    <span class="etiqueta">PAGO SIMULADO · GRUPO M.A.</span>
     <h1>Prueba el proceso de pago</h1>
     <p>Esta es una demostración: no se realizan cobros ni se confirma ningún pedido.</p>
   </header>
 
   @if (tienda.items().length === 0) {
     <section class="tarjeta vacio">
-      <h2>Tu carrito está vacío</h2>
+      <h2>Tu pedido está vacío</h2>
       <p>Agrega productos para probar la simulación.</p>
-      <a routerLink="/catalogo" class="boton">Explorar catálogo</a>
+      <a routerLink="/catalogo" class="boton">Explorar productos</a>
     </section>
   } @else {
     <div class="contenido">
@@ -21,9 +21,9 @@
             <span class="resultado-icono" aria-hidden="true">✓</span>
             <h2 id="pago-titulo">Simulación completada</h2>
             <p>Simulaste un pago de <strong>{{ pago.total | currency: 'USD' }}</strong> con {{ pago.metodo.toLowerCase() }}.</p>
-            <p><strong>No se realizó ningún cobro ni se creó o pagó un pedido.</strong> Tu carrito sigue intacto.</p>
+            <p><strong>No se realizó ningún cobro ni se creó o pagó un pedido.</strong> Tu pedido sigue intacto.</p>
           </div>
-          <a routerLink="/carrito" class="boton">Volver al carrito para confirmar el pedido</a>
+          <a routerLink="/carrito" class="boton">Volver a mi pedido para confirmarlo</a>
         } @else {
           <h2 id="pago-titulo">Elige un método de pago</h2>
           <p>Selecciona una opción para ver cómo sería el proceso. No ingreses información bancaria real.</p>
@@ -31,12 +31,16 @@
           <fieldset class="metodos">
             <legend>Método de pago simulado</legend>
             <label class="metodo">
+              <input type="radio" name="metodo" [checked]="metodo() === 'Efectivo'" (change)="seleccionarMetodo('Efectivo')" />
+              <span><strong>💵 Efectivo al recoger</strong><small>Pagas cuando recibes tu pedido</small></span>
+            </label>
+            <label class="metodo">
               <input type="radio" name="metodo" [checked]="metodo() === 'Tarjeta'" (change)="seleccionarMetodo('Tarjeta')" />
-              <span><strong>Tarjeta</strong><small>Simular un pago con tarjeta</small></span>
+              <span><strong>💳 Tarjeta</strong><small>Simular un pago con tarjeta</small></span>
             </label>
             <label class="metodo">
               <input type="radio" name="metodo" [checked]="metodo() === 'Transferencia'" (change)="seleccionarMetodo('Transferencia')" />
-              <span><strong>Transferencia</strong><small>Simular una transferencia bancaria</small></span>
+              <span><strong>🏦 Transferencia</strong><small>Simular una transferencia bancaria</small></span>
             </label>
           </fieldset>
 
@@ -44,12 +48,12 @@
             <p class="error" role="alert">{{ error() }}</p>
           }
           <button type="button" class="boton" (click)="simularPago()">Simular pago</button>
-          <p class="nota">Solo es una prueba. Para crear tu pedido, vuelve al carrito y selecciona «Confirmar pedido».</p>
+          <p class="nota">Solo es una prueba. Para crear tu pedido, vuelve a tu pedido y selecciona «Confirmar mi pedido».</p>
         }
       </section>
 
       <aside class="tarjeta resumen" aria-labelledby="resumen-titulo">
-        <h2 id="resumen-titulo">Resumen del carrito</h2>
+        <h2 id="resumen-titulo">Resumen de tu pedido</h2>
         <ul>
           @for (i of tienda.items(); track i.producto.id) {
             <li>

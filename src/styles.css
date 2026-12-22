@@ -1,0 +1,12 @@
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, #FFF1F2 0%, #FDF2F8 40%, #F5F3FF 100%);
+  background-attachment: fixed;
+  color: #111111;
+}
+
+body {
+  min-height: 100vh;
+}

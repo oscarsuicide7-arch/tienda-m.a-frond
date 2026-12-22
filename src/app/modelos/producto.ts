@@ -17,7 +17,8 @@ export interface ProductoApi {
     stock: number;
     categoria_id: number;
     categoria: string;     // viene del JOIN con categorias
-    imagen_url: string | null;  // viene del JOIN con imagenes
+    imagen: string | null;  // GET /productos devuelve este campo
+    imagen_url?: string | null;
 }
 
 export interface Categoria {

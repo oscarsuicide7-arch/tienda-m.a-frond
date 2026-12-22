@@ -2,9 +2,9 @@
   <a routerLink="/micuenta" class="volver">← Volver a mis pedidos</a>
 
   <header class="encabezado">
-    <span class="etiqueta">MIS PEDIDOS</span>
-    <h1>Detalle de tu pedido</h1>
-    <p>Consulta el estado de tu compra y la información para su entrega.</p>
+    <span class="etiqueta">GRUPO M.A. · CONFIRMACIÓN</span>
+    <h1>¡Pedido creado!</h1>
+    <p>Tu compra ya está registrada. Guarda el QR para identificar tu pedido al recogerlo.</p>
   </header>
 
   @if (pedido(); as p) {
@@ -48,19 +48,19 @@
           </div>
         }
 
-        <a routerLink="/catalogo" class="enlace">Seguir comprando →</a>
+        <a routerLink="/catalogo" class="enlace">Seguir pidiendo →</a>
       </section>
 
       <section class="tarjeta instrucciones" aria-labelledby="instrucciones-titulo">
-        <span class="etiqueta">SIGUIENTE PASO</span>
-        <h2 id="instrucciones-titulo">¿Qué debes hacer?</h2>
+        <span class="etiqueta">TU PEDIDO</span>
+        <h2 id="instrucciones-titulo">Código para retirar</h2>
 
         @if (p.estado === 'entregado') {
-          <p>Este pedido ya fue entregado. Puedes consultar su información en esta página.</p>
+          <p>✅ Este pedido ya fue entregado. Gracias por comprar en Grupo M.A.</p>
         } @else if (p.estado === 'cancelado') {
           <p>Este pedido está cancelado y no puede retirarse.</p>
         } @else {
-          <p>Consulta el estado de tu pedido en <a routerLink="/micuenta">Mi cuenta</a>. Cuando vayas a retirarlo, muestra este código al personal de la tienda.</p>
+          <p>Cuando vayas a recoger tu compra, <strong>muestra este código QR</strong> al personal para verificar y entregar tu pedido.</p>
 
           @if (qr(); as q) {
             @if (errorQr()) {
@@ -71,7 +71,12 @@
             } @else {
               <div class="qr">
                 <img [src]="q.qr" alt="Código QR del pedido" width="220" height="220" (error)="imagenQrFallida()" />
-                <p>Presenta este QR para identificar tu pedido.</p>
+                <p><strong>📱 Presenta este QR al personal para identificar tu pedido.</strong></p>
+                <div class="pago-whatsapp">
+                  <a class="btn-wa" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">
+                    Terminar pago en WhatsApp
+                  </a>
+                </div>
               </div>
             }
             <details class="codigo">

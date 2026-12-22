@@ -1,12 +1,19 @@
 <main class="entregar-page">
   <header class="entregar-header">
-    <span class="eyebrow">GESTIÓN DE PEDIDOS</span>
-    <h1>Entregar pedido</h1>
-    <p>Escanea el código QR o pega aquí su código para consultar el pedido.</p>
+    <span class="eyebrow">GRUPO M.A. · PERSONAL</span>
+    <h1>Verificar pedido</h1>
+    <p>Escanea el QR del cliente o pega el código para consultar y confirmar la entrega.</p>
   </header>
 
+  @if (error()) {
+    <p class="notice notice-error" role="alert">{{ error() }}</p>
+  }
+  @if (exito()) {
+    <p class="notice notice-success" role="status">{{ exito() }}</p>
+  }
+
   <section class="buscar-card" aria-labelledby="buscar-title">
-    <h2 id="buscar-title">Verificar pedido</h2>
+    <h2 id="buscar-title">Buscar pedido</h2>
     <form class="buscar-form" (ngSubmit)="buscar()">
       <label for="codigo-pedido">Código o enlace del QR</label>
       <div class="buscar-controls">
@@ -15,23 +22,15 @@
           name="codigo"
           type="text"
           [(ngModel)]="texto"
-          placeholder="Pega el código o la URL del QR"
           autocomplete="off"
+          placeholder="Pega aquí el código o enlace"
           required
         />
-        <button type="submit">Buscar pedido</button>
+        <button type="submit">Consultar</button>
       </div>
-      <small>El código se encuentra en el QR que presenta el cliente.</small>
+      <small>El código está en el QR que muestra el cliente en su celular.</small>
     </form>
   </section>
-
-  @if (error()) {
-    <p class="notice notice-error" role="alert">{{ error() }}</p>
-  }
-
-  @if (exito()) {
-    <p class="notice notice-success" role="status">{{ exito() }}</p>
-  }
 
   @if (pedido(); as p) {
     <section class="pedido-card" aria-labelledby="pedido-title">
@@ -49,19 +48,13 @@
           <dd>{{ p.cliente }}</dd>
         </div>
         <div>
-          <dt>Fecha del pedido</dt>
+          <dt>Fecha</dt>
           <dd>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</dd>
         </div>
         <div>
           <dt>Total</dt>
           <dd>{{ p.total | currency: 'USD' }}</dd>
         </div>
-        @if (p.entregado_en) {
-          <div>
-            <dt>Fecha de entrega</dt>
-            <dd>{{ p.entregado_en | date: 'dd/MM/yyyy HH:mm' }}</dd>
-          </div>
-        }
       </dl>
 
       <h3>Productos del pedido</h3>
@@ -94,17 +87,15 @@
 
       @if (puedeEntregar(p)) {
         <div class="confirmar-entrega">
-          <p>Confirma la entrega solo después de haber entregado el pedido al cliente.</p>
+          <p>Confirma la entrega solo después de entregar el pedido al cliente.</p>
           <button type="button" class="entregar-button" (click)="entregar()">
             Confirmar entrega
           </button>
         </div>
       } @else if (p.estado === 'entregado') {
-        <p class="entrega-completada">Este pedido ya fue entregado.</p>
+        <p class="entrega-completada">Este pedido ya fue entregado. ¡Gracias!</p>
       } @else {
-        <p class="entrega-no-disponible">
-          Este pedido no se puede entregar mientras esté en estado “{{ p.estado }}”.
-        </p>
+        <p class="entrega-no-disponible">Este pedido no está disponible para entrega.</p>
       }
     </section>
   }
